@@ -1,0 +1,17 @@
+{
+  "runId" : "26a3bd30-9319-4f55-88e1-a5c8cc89093d",
+  "exampleId" : "corrected",
+  "sourceHash" : "f0d033365b4b5d859104741afcb16f29dde90b09cb75d1c47f8fbfb3731e6a99",
+  "createdAt" : "2026-12-05T06:32:38.140306800Z",
+  "toolVersion" : "{\r\n  \"productName\" : \"CodeQL\",\r\n  \"vendor\" : \"GitHub\",\r\n  \"version\" : \"2.27.6\",\r\n  \"sha\" : \"94ad80683a0316b5828a349df81edfda8805d15a\",\r\n  \"branches\" : [\r\n    \"codeql-cli-2.27.6\"\r\n  ],\r\n  \"copyright\" : \"Copyright (C) 2019-2026 GitHub, Inc.\",\r\n  \"unpackedLocation\" : \"D:\\\\Software_Engineering\\\\Verity\\\\.tools\\\\codeql\",\r\n  \"configFileLocation\" : \"C:\\\\Users\\\\Joseph Jewell\\\\.config\\\\codeql\\\\config\",\r\n  \"configFileFound\" : false,\r\n  \"overlayVersion\" : 4,\r\n  \"features\" : {\r\n    \"analysisSummaryV2Default\" : true,\r\n    \"buildModeOption\" : true,\r\n    \"bundleSupportsIncludeDiagnostics\" : true,\r\n    \"bundleSupportsIncludeLogs\" : true,\r\n    \"bundleSupportsOverlay\" : true,\r\n    \"databaseInterpretResultsSupportsSarifRunProperty\" : true,\r\n    \"featuresInVersionResult\" : true,\r\n    \"indirectTracingSupportsStaticBinaries\" : false,\r\n    \"informsAboutUnsupportedPathFilters\" : true,\r\n    \"supportsPython312\" : true,\r\n    \"mrvaPackCreate\" : true,\r\n    \"threatModelOption\" : true,\r\n    \"traceCommandUseBuildMode\" : true,\r\n    \"v2ramSizing\" : true,\r\n    \"mrvaPackCreateMultipleQueries\" : true,\r\n    \"setsCodeqlRunnerEnvVar\" : true,\r\n    \"sarifMergeRunsFromEqualCategory\" : true,\r\n    \"forceOverwrite\" : true,\r\n    \"generateSummarySymbolMap\" : true,\r\n    \"pythonDefaultIsToNotExtractStdlib\" : true,\r\n    \"queryServerRunQueries\" : true,\r\n    \"queryServerTrimCacheWithMode\" : true,\r\n    \"builtinExtractorsSpecifyDefaultQueries\" : true,\r\n    \"bqrsDiffResultSets\" : true,\r\n    \"bundleSupportsIncludeOption\" : true,\r\n    \"suppressesMissingFileBaselineWarning\" : true,\r\n    \"jsonDataExtensions\" : true\r\n  }\r\n}\r\n",
+  "queryId" : "py/sql-injection",
+  "queryPackVersion" : "1.9.2",
+  "sourceProvider" : "local",
+  "authorship" : "Manually authored laboratory fixture; migrated to Psycopg 3",
+  "catalogHash" : "09a4bb07d719112b074d8b03b28d1941edd0c7373c4ae5bf5f38c8eaa6ee1977",
+  "findings" : [ ],
+  "verificationScenarios" : { },
+  "status" : "COMPLETED",
+  "duration" : 18247,
+  "persistenceStatus" : "SAVED"
+}

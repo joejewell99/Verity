@@ -1,0 +1,2 @@
+codeql version --format=json
+codeql database create D:\Software_Engineering\Verity\.work\analysis-20261205-052449\vulnerable --language=python --source-root=D:\Software_Engineering\Verity\examples\vulnerable --build-mode=none

@@ -1,0 +1,53 @@
+name: verity
+services:
+  app-db:
+    image: postgres:17.7-alpine
+    environment:
+      POSTGRES_DB: verity
+      POSTGRES_USER: verity
+      POSTGRES_PASSWORD: ${APP_DATABASE_PASSWORD:?Set APP_DATABASE_PASSWORD}
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["app-data:/var/lib/postgresql/data"]
+    networks: [application]
+    mem_limit: 384m
+  simulation-db:
+    image: postgres:17.7-alpine
+    environment:
+      POSTGRES_DB: simulation
+      POSTGRES_USER: simulation
+      POSTGRES_PASSWORD: ${SIM_DATABASE_PASSWORD:?Set SIM_DATABASE_PASSWORD}
+    tmpfs: ["/var/lib/postgresql/data"]
+    networks: [simulation]
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U simulation -d simulation"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  runner:
+    build:
+      context: .
+      dockerfile: verification/runner/Dockerfile
+    profiles: [verification]
+    environment:
+      PGHOST: simulation-db
+      PGDATABASE: simulation
+      PGUSER: simulation
+      PGPASSWORD: ${SIM_DATABASE_PASSWORD:?Set SIM_DATABASE_PASSWORD}
+    depends_on:
+      simulation-db:
+        condition: service_healthy
+    networks: [simulation]
+    read_only: true
+    tmpfs: ["/tmp:size=16m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 64
+networks:
+  application: {}
+  simulation:
+    internal: true
+volumes:
+  app-data: {}

@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+.tools
+.work
+.agents
+.codex
+.aws
+backend
+frontend
+docs
+scripts
+**/__pycache__

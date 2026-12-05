@@ -1,0 +1,53 @@
+# Local tooling and run workspaces
+.tools/
+.work/
+.agents/
+.codex/
+.aws/
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.*
+# JavaScript / TypeScript
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+# Java / Maven
+target/
+*.class
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# Generated databases and simulation storage
+**/analysis-db/
+**/codeql-db/
+**/codeql-databases/
+**/pgdata/
+**/postgres-data/
+*.db
+*.sqlite*
+# IDE, OS and temporary output
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+*.swp
+# Retain reviewed historical experiment logs as original evidence
+!docs/evidence/**/*.log

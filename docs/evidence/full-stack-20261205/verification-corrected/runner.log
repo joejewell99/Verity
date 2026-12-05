@@ -1,0 +1,2 @@
+ Container verity-simulation-db-1  Running
+{"exampleId": "corrected", "sourceHash": "f0d033365b4b5d859104741afcb16f29dde90b09cb75d1c47f8fbfb3731e6a99", "testInput": "' OR 1=1 -- ", "ordinaryRecords": [{"id": 1, "owner_id": 1, "title": "Welcome", "body": "Fictional owner one welcome note"}], "observedRecords": []}

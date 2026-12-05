@@ -1,0 +1,79 @@
+{
+  "runId" : "761b01f4-648d-42f8-81b8-c96a57511a42",
+  "exampleId" : "vulnerable",
+  "sourceHash" : "3f3251ccc4a64cc66fd577af89c05f5c9193e8c7ec4c01cfd1dcf0238f775051",
+  "createdAt" : "2026-12-05T05:55:11.796116500Z",
+  "toolVersion" : "{\r\n  \"productName\" : \"CodeQL\",\r\n  \"vendor\" : \"GitHub\",\r\n  \"version\" : \"2.27.6\",\r\n  \"sha\" : \"94ad80683a0316b5828a349df81edfda8805d15a\",\r\n  \"branches\" : [\r\n    \"codeql-cli-2.27.6\"\r\n  ],\r\n  \"copyright\" : \"Copyright (C) 2019-2026 GitHub, Inc.\",\r\n  \"unpackedLocation\" : \"D:\\\\Software_Engineering\\\\Verity\\\\.tools\\\\codeql\",\r\n  \"configFileLocation\" : \"C:\\\\Users\\\\Joseph Jewell\\\\.config\\\\codeql\\\\config\",\r\n  \"configFileFound\" : false,\r\n  \"overlayVersion\" : 4,\r\n  \"features\" : {\r\n    \"analysisSummaryV2Default\" : true,\r\n    \"buildModeOption\" : true,\r\n    \"bundleSupportsIncludeDiagnostics\" : true,\r\n    \"bundleSupportsIncludeLogs\" : true,\r\n    \"bundleSupportsOverlay\" : true,\r\n    \"databaseInterpretResultsSupportsSarifRunProperty\" : true,\r\n    \"featuresInVersionResult\" : true,\r\n    \"indirectTracingSupportsStaticBinaries\" : false,\r\n    \"informsAboutUnsupportedPathFilters\" : true,\r\n    \"supportsPython312\" : true,\r\n    \"mrvaPackCreate\" : true,\r\n    \"threatModelOption\" : true,\r\n    \"traceCommandUseBuildMode\" : true,\r\n    \"v2ramSizing\" : true,\r\n    \"mrvaPackCreateMultipleQueries\" : true,\r\n    \"setsCodeqlRunnerEnvVar\" : true,\r\n    \"sarifMergeRunsFromEqualCategory\" : true,\r\n    \"forceOverwrite\" : true,\r\n    \"generateSummarySymbolMap\" : true,\r\n    \"pythonDefaultIsToNotExtractStdlib\" : true,\r\n    \"queryServerRunQueries\" : true,\r\n    \"queryServerTrimCacheWithMode\" : true,\r\n    \"builtinExtractorsSpecifyDefaultQueries\" : true,\r\n    \"bqrsDiffResultSets\" : true,\r\n    \"bundleSupportsIncludeOption\" : true,\r\n    \"suppressesMissingFileBaselineWarning\" : true,\r\n    \"jsonDataExtensions\" : true\r\n  }\r\n}\r\n",
+  "findings" : [ {
+    "id" : "finding-0",
+    "ruleId" : "py/sql-injection",
+    "title" : "SQL query built from user-controlled sources",
+    "description" : "This SQL query depends on a [user-provided value](1).",
+    "severity" : "error",
+    "file" : "app.py",
+    "startLine" : 21,
+    "endLine" : 21,
+    "startColumn" : 28,
+    "endColumn" : 33,
+    "dataFlowSteps" : [ {
+      "file" : "app.py",
+      "startLine" : 5,
+      "endLine" : 5,
+      "startColumn" : 35,
+      "endColumn" : 42,
+      "message" : "ControlFlowNode for ImportMember"
+    }, {
+      "file" : "app.py",
+      "startLine" : 5,
+      "endLine" : 5,
+      "startColumn" : 35,
+      "endColumn" : 42,
+      "message" : "ControlFlowNode for request"
+    }, {
+      "file" : "app.py",
+      "startLine" : 14,
+      "endLine" : 14,
+      "startColumn" : 13,
+      "endColumn" : 20,
+      "message" : "ControlFlowNode for request"
+    }, {
+      "file" : "app.py",
+      "startLine" : 14,
+      "endLine" : 14,
+      "startColumn" : 13,
+      "endColumn" : 25,
+      "message" : "ControlFlowNode for Attribute"
+    }, {
+      "file" : "app.py",
+      "startLine" : 14,
+      "endLine" : 14,
+      "startColumn" : 13,
+      "endColumn" : 49,
+      "message" : "ControlFlowNode for Attribute()"
+    }, {
+      "file" : "app.py",
+      "startLine" : 14,
+      "endLine" : 14,
+      "startColumn" : 5,
+      "endColumn" : 10,
+      "message" : "ControlFlowNode for title"
+    }, {
+      "file" : "app.py",
+      "startLine" : 17,
+      "endLine" : 17,
+      "startColumn" : 13,
+      "endColumn" : 18,
+      "message" : "ControlFlowNode for query"
+    }, {
+      "file" : "app.py",
+      "startLine" : 21,
+      "endLine" : 21,
+      "startColumn" : 28,
+      "endColumn" : 33,
+      "message" : "ControlFlowNode for query"
+    } ]
+  } ],
+  "status" : "COMPLETED",
+  "duration" : 25047,
+  "persistenceStatus" : "SAVED"
+}

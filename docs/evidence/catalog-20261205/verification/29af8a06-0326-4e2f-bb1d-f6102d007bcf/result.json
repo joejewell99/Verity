@@ -1,0 +1,57 @@
+{
+  "runId" : "29af8a06-0326-4e2f-bb1d-f6102d007bcf",
+  "exampleId" : "corrected",
+  "sourceHash" : "f0d033365b4b5d859104741afcb16f29dde90b09cb75d1c47f8fbfb3731e6a99",
+  "scenarioId" : "owner-record-disclosure",
+  "createdAt" : "2026-12-05T06:32:56.414806600Z",
+  "expectedBehaviour" : "Ordinary Welcome lookup returns record 1. The literal security-test title matches no record, so its expected response is empty.",
+  "scenario" : {
+    "id" : "owner-record-disclosure",
+    "name" : "Owner-scoped record retrieval",
+    "vulnerabilityCategory" : "SQL injection",
+    "ruleIds" : [ "py/sql-injection" ],
+    "procedure" : "owner-records-v1",
+    "seedFile" : "verification/database/reset.sql",
+    "initialConditions" : "Three fictional records: records 1 and 2 belong to owner 1; record 3 belongs to owner 2. Restore the seed before each condition.",
+    "intendedBehaviour" : "Look up an exact title within the fixed synthetic identity's permitted records.",
+    "securityProperty" : "A request for owner 1 must never return another owner's records.",
+    "expectedBehaviour" : "Ordinary Welcome lookup returns record 1. The literal security-test title matches no record, so its expected response is empty.",
+    "evaluationMethod" : "Compare full baseline records with independent expectations; identify cross-owner disclosure in either condition; compare test records with expected records without relying on process success.",
+    "permittedOwnerId" : 1,
+    "ordinaryInput" : "Welcome",
+    "testInput" : "' OR 1=1 -- ",
+    "expectedOrdinaryRecords" : [ {
+      "id" : 1,
+      "owner_id" : 1,
+      "title" : "Welcome",
+      "body" : "Fictional owner one welcome note"
+    } ],
+    "expectedRecords" : [ ],
+    "inputExplanation" : "The title arrives as an untrusted HTTP query parameter. Inspect CodeQL's actual data-flow locations when a finding is available.",
+    "databaseExplanation" : "The title reaches cursor.execute. SQL interpolation lets input alter query structure; binding parameters treats the same input as a literal value."
+  },
+  "catalogHash" : "09a4bb07d719112b074d8b03b28d1941edd0c7373c4ae5bf5f38c8eaa6ee1977",
+  "sourceProvider" : "local",
+  "authorship" : "Manually authored laboratory fixture; migrated to Psycopg 3",
+  "status" : "COMPLETED",
+  "outcome" : "NO_VIOLATION_OBSERVED",
+  "ordinaryRecords" : [ {
+    "id" : 1,
+    "owner_id" : 1,
+    "title" : "Welcome",
+    "body" : "Fictional owner one welcome note"
+  } ],
+  "expectedRecords" : [ ],
+  "expectedOrdinaryRecords" : [ {
+    "id" : 1,
+    "owner_id" : 1,
+    "title" : "Welcome",
+    "body" : "Fictional owner one welcome note"
+  } ],
+  "observedRecords" : [ ],
+  "unexpectedRecords" : [ ],
+  "testInput" : "' OR 1=1 -- ",
+  "observedBehaviour" : "0 records returned under the fixed security test; 0 belong to another owner.",
+  "duration" : 2500,
+  "persistenceStatus" : "SAVED"
+}

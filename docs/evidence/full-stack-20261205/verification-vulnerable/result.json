@@ -1,0 +1,43 @@
+{
+  "runId" : "2d93712b-1418-4306-abcd-8014ebcdd770",
+  "exampleId" : "vulnerable",
+  "sourceHash" : "3f3251ccc4a64cc66fd577af89c05f5c9193e8c7ec4c01cfd1dcf0238f775051",
+  "scenarioId" : "owner-record-disclosure",
+  "createdAt" : "2026-12-05T05:55:37.328117500Z",
+  "expectedBehaviour" : "Only owner 1 records may be returned. Ordinary Welcome lookup returns record 1; the literal test title matches no records.",
+  "status" : "COMPLETED",
+  "outcome" : "CONFIRMED_VIOLATION",
+  "ordinaryRecords" : [ {
+    "id" : 1,
+    "owner_id" : 1,
+    "title" : "Welcome",
+    "body" : "Fictional owner one welcome note"
+  } ],
+  "expectedRecords" : [ ],
+  "observedRecords" : [ {
+    "id" : 1,
+    "owner_id" : 1,
+    "title" : "Welcome",
+    "body" : "Fictional owner one welcome note"
+  }, {
+    "id" : 2,
+    "owner_id" : 1,
+    "title" : "Draft",
+    "body" : "Fictional owner one draft"
+  }, {
+    "id" : 3,
+    "owner_id" : 2,
+    "title" : "Welcome",
+    "body" : "Fictional owner two private note"
+  } ],
+  "unexpectedRecords" : [ {
+    "id" : 3,
+    "owner_id" : 2,
+    "title" : "Welcome",
+    "body" : "Fictional owner two private note"
+  } ],
+  "testInput" : "' OR 1=1 -- ",
+  "observedBehaviour" : "3 records returned under the fixed security test; 1 belong to another owner.",
+  "duration" : 3246,
+  "persistenceStatus" : "SAVED"
+}

@@ -1,0 +1,16 @@
+Running queries.
+Resolving data extensions.
+Finished resolving data extensions.
+Merging data extensions.
+Finished merging data extensions.
+WARNING: Not caching stages during query-loading, since max heap size is only 1254 MB.
+[1/1] Loaded C:\Users\Joseph Jewell\.codeql\packages\codeql\python-queries\1.9.2\Security\CWE-089\SqlInjection.qlx.
+Starting evaluation of codeql\python-queries\Security\CWE-089\SqlInjection.ql.
+[1/1 eval 4.2s] Evaluation done; writing results to codeql\python-queries\Security\CWE-089\SqlInjection.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+Resolving extensions
+Interpreting C:\Users\Joseph Jewell\.codeql\packages\codeql\python-queries\1.9.2\Security\CWE-089\SqlInjection.ql...
+Reading source archive D:\Software_Engineering\Verity\.work\evidence\analysis\cf336483-42d1-4eda-8e30-f5f9ffe1baac\database\src.zip
+Exporting results to SARIF v2.1.0...
+Exported results to SARIF v2.1.0 (119ms).

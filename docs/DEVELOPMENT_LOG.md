@@ -1,0 +1,41 @@
+# Development log
+
+## 5 December 2026
+
+Inspected the empty workspace and available tools; preserved the complete supplied brief in PROJECT_CONTEXT.md and created agent instructions, actual architecture, implementation plan, README and results documentation.
+
+Added two minimal manually authored Python fixtures using Flask request input and Psycopg2 operations, differing in SQL construction and binding. This keeps the future verification implementation identical to the analysed source and uses standard CodeQL source/sink models. No implementation was executed dynamically.
+
+Installed workspace-local CodeQL CLI 2.27.6 after official checksum verification and downloaded Python query pack 1.9.2. Added a PowerShell runner retaining separate databases, source snapshots/hashes, commands, logs and SARIF. Corrected native stderr handling after the initial run stopped on progress output.
+
+Both static analyses completed. Actual SARIF contains one py/sql-injection finding for the vulnerable fixture (line 21, with path) and zero results for the corrected fixture. Verified JSON counts and Python syntax. Evidence and limitations are recorded in PROTOTYPE_RESULTS.md. Tool directories and generated databases are ignored.
+
+Outstanding: Docker engine unavailable at the tested endpoint; PostgreSQL verification unimplemented; JDK selection differs between Java and Maven. The runner is a manual experiment tool without a process timeout. Next logical task: controlled PostgreSQL feasibility, before backend or frontend integration. No architecture or research direction change was introduced.
+
+## 5 December 2026 — Full-stack implementation
+
+Implemented the subsequent FULL_STACK_BRIEF.md request across frontend, backend, verification and infrastructure. React/TypeScript/Vite/Monaco now retrieves actual backend source, switches examples, displays real CodeQL findings, highlights source and navigates flow steps. Verification displays expected versus observed rows, cross-owner disclosure, ordinary baseline and comparison outcomes.
+
+Spring Boot 3.5.16/Maven targets Java 21 and runs with installed JDK 23. Services separate examples, bounded process execution, CodeQL, optional-field SARIF parsing, Docker verification and evidence retention. JDBC stores simple JSON evidence in separate application PostgreSQL when enabled; local evidence always remains. No JPA layer was necessary for one table. Source SHA-256 links selected, analysed and executed implementations.
+
+Added separate PostgreSQL Compose services and a non-root restricted Python/Psycopg 3 runner. Modified both manually authored fixtures to Psycopg 3, then reran actual CodeQL and dynamic verification. Deterministic seed resets and advisory locking maintain equivalent conditions. No simulation ports or host mounts; only application DB binds localhost. Generated ignored .env with distinct random local passwords. Added launch scripts and reproducible README.
+
+Resolved stopped Docker Desktop and worked around old BuildKit context-transfer failure using legacy builder. Updated Vite after dependency audit. Corrected a browser-test selector mismatch. Results: vulnerable one static finding and three returned test rows including another owner's record; corrected zero static findings and zero test rows. Both ordinary baselines returned record 1. Both complete Chrome workflows passed with no page errors; screenshots and original evidence retained. PostgreSQL retained two analysis and two verification runs. Four JUnit tests, production frontend build, proxy checks, unknown-ID rejection and evidence retrieval passed.
+
+Known limits and detailed outcomes are in PROTOTYPE_RESULTS.md and ARCHITECTURE.md. No external dependency currently blocks the demonstrated local workflow. Next: inspect the functional prototype with the user; strengthen targeted failure tests and academic demonstration materials. Keep repository/GitHub and study expansion deferred.
+
+## 5 December 2026 ? Additional implementation clarifications
+
+Read the attached clarifications and existing research/implementation documents. Found a partially introduced Catalog/SourceProvider layer with missing ExampleService, preventing backend compilation. Completed configuration-driven source retrieval and scenario integration rather than rebuilding the demonstrated stack. Preserved the supplied clarifications in IMPLEMENTATION_CLARIFICATIONS.md.
+
+Added VerificationEvaluator with independent full-record expectations; catalog-driven runner inputs, source/catalog identity checks, retained configuration/provenance and finding-to-scenario associations. Updated dashboard selection, explanations and verification availability from metadata. Added displayed-source hash request headers and HTTP 409 stale-revision rejection. Both reviewed implementations remain eligible when static results are empty.
+
+Added focused unit/MockMvc tests and scripts/test-workflow.ps1 for real integration. Ten JUnit tests passed; frontend production build passed with the existing Monaco size warning. Rebuilt runner via start-infrastructure.ps1 using the documented legacy-builder workaround. Docker engine access required sandbox escalation; approved execution succeeded. Started backend via start-backend.ps1 on port 8081 for isolated validation. Real CodeQL and PostgreSQL integration passed for both fixtures, including source-hash agreement, retained evidence retrieval and PostgreSQL SAVED status. Original evidence was preserved.
+
+No research, stack or execution-boundary changes. No original Semester 1 report file was available in the workspace; preserved the supplied PROJECT_CONTEXT research questions and scope. Next work is user review of the educational presentation and preparing the academic demonstration, without adding GitHub retrieval or study infrastructure.
+
+## 5 December 2026 - Public Git version control setup
+
+Initialised Git on main without removing existing project files. The user explicitly requested public visibility, superseding the private setting in the attached setup brief. GitHub CLI authenticated as joejewell99 outside the restricted sandbox; no existing joejewell99/Verity repository was found. Configured repository-local author Joseph Jewell with GitHub's ID-based noreply address.
+
+Expanded .gitignore for local credentials, tooling, dependencies, databases, caches and build output. Added .gitattributes to preserve exact fixture and original evidence bytes for recorded SHA-256 linkage. Reviewed 126 staged files: no matches for actual local .env secrets or common token/private-key signatures; no .env, tooling, generated analysis databases, node_modules or target output staged. Retained the placeholder .env.example and selected original synthetic experiment evidence. Added the authorised ongoing review/test/document/commit/push workflow to AGENTS.md. Ten backend tests passed again. Publication and remote verification are performed after this preparatory commit; do not infer success solely from this log entry.

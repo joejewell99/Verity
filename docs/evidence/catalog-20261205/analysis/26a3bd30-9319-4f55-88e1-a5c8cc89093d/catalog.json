@@ -1,0 +1,37 @@
+{
+  "examples": [
+    {
+      "id": "vulnerable", "name": "Vulnerable implementation",
+      "description": "Synthetic owner-scoped record lookup with interpolated SQL",
+      "language": "python", "filename": "app.py", "sourceDirectory": "examples/vulnerable",
+      "provider": "local", "authorship": "Manually authored laboratory fixture; migrated to Psycopg 3",
+      "implementationType": "vulnerable", "scenarioId": "owner-record-disclosure",
+      "remediation": "Request input is interpolated into SQL. Compare the parameterised counterpart using the same scenario."
+    },
+    {
+      "id": "corrected", "name": "Corrected implementation",
+      "description": "Equivalent lookup using bound query parameters",
+      "language": "python", "filename": "app.py", "sourceDirectory": "examples/corrected",
+      "provider": "local", "authorship": "Manually authored laboratory fixture; migrated to Psycopg 3",
+      "implementationType": "corrected", "scenarioId": "owner-record-disclosure",
+      "remediation": "Owner and title are passed separately as bound parameters. The test title is treated as data, preserving the owner restriction."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "owner-record-disclosure", "name": "Owner-scoped record retrieval",
+      "vulnerabilityCategory": "SQL injection", "ruleIds": ["py/sql-injection"],
+      "procedure": "owner-records-v1", "seedFile": "verification/database/reset.sql",
+      "initialConditions": "Three fictional records: records 1 and 2 belong to owner 1; record 3 belongs to owner 2. Restore the seed before each condition.",
+      "intendedBehaviour": "Look up an exact title within the fixed synthetic identity's permitted records.",
+      "securityProperty": "A request for owner 1 must never return another owner's records.",
+      "expectedBehaviour": "Ordinary Welcome lookup returns record 1. The literal security-test title matches no record, so its expected response is empty.",
+      "evaluationMethod": "Compare full baseline records with independent expectations; identify cross-owner disclosure in either condition; compare test records with expected records without relying on process success.",
+      "permittedOwnerId": 1, "ordinaryInput": "Welcome", "testInput": "' OR 1=1 -- ",
+      "expectedOrdinaryRecords": [{"id": 1, "owner_id": 1, "title": "Welcome", "body": "Fictional owner one welcome note"}],
+      "expectedRecords": [],
+      "inputExplanation": "The title arrives as an untrusted HTTP query parameter. Inspect CodeQL's actual data-flow locations when a finding is available.",
+      "databaseExplanation": "The title reaches cursor.execute. SQL interpolation lets input alter query structure; binding parameters treats the same input as a literal value."
+    }
+  ]
+}

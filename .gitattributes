@@ -1,0 +1,5 @@
+# Preserve fixture and original evidence bytes for SHA-256 reproducibility.
+* text=auto
+examples/** -text
+docs/evidence/** -text
+*.png binary

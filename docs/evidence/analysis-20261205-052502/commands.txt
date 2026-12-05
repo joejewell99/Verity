@@ -1,0 +1,5 @@
+codeql version --format=json
+codeql database create D:\Software_Engineering\Verity\.work\analysis-20261205-052502\vulnerable --language=python --source-root=D:\Software_Engineering\Verity\examples\vulnerable --build-mode=none
+codeql database analyze D:\Software_Engineering\Verity\.work\analysis-20261205-052502\vulnerable codeql/python-queries@1.9.2:Security/CWE-089/SqlInjection.ql --format=sarifv2.1.0 --output=D:\Software_Engineering\Verity\docs\evidence\analysis-20261205-052502/vulnerable.sarif --threads=2 --ram=2048
+codeql database create D:\Software_Engineering\Verity\.work\analysis-20261205-052502\corrected --language=python --source-root=D:\Software_Engineering\Verity\examples\corrected --build-mode=none
+codeql database analyze D:\Software_Engineering\Verity\.work\analysis-20261205-052502\corrected codeql/python-queries@1.9.2:Security/CWE-089/SqlInjection.ql --format=sarifv2.1.0 --output=D:\Software_Engineering\Verity\docs\evidence\analysis-20261205-052502/corrected.sarif --threads=2 --ram=2048
