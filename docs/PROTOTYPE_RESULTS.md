@@ -89,3 +89,9 @@ Ten JUnit tests passed. Tests include real local source retrieval/hash checks an
 No broad isolation audit or educational-effectiveness evaluation was performed. Negative outcomes remain specific to the predefined conditions.
 
 Headless installed Chrome subsequently passed the updated dashboard check: Monaco rendered actual source, catalog explanations appeared, vulnerable verification highlighted one cross-owner row and corrected verification highlighted zero. No uncaught page errors occurred. Browser requests were routed to the isolated test backend on port 8081. The first restricted-browser navigation timed out; rerunning with approved local browser access passed. [Updated dashboard screenshot](evidence/catalog-dashboard.png).
+
+## 6 December 2026 - Dashboard presentation validation
+
+The dashboard now separates exploration, requested analysis, practical testing and correction comparison. TypeScript/Vite build passed with the existing Monaco chunk-size warning. Headless installed Chrome replayed retained real analysis/verification JSON for both reviewed fixtures and checked discovery labels, correction gating, source hash request headers, evidence tables, finding navigation, stage transitions and mobile document overflow (390px). All assertions passed; no uncaught page errors occurred. These were frontend regression checks with intercepted API responses, not new CodeQL or Docker/PostgreSQL runs. Existing experimental results above remain the execution evidence.
+
+Full initial/final database snapshots are not available in the current frontend API and have not been fabricated. The screen shows actual returned records from each supplied run. Original source comments remain visible in the read-only viewer; neutral navigation does not constitute experimental blinding.
