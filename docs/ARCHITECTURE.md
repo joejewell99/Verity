@@ -39,3 +39,9 @@ Catalog changes require backend restart and runner image rebuild. Source edits r
 ## Guided dashboard (6 December 2026)
 
 The frontend uses four session-local stages: Explore, Analyse, Verify and Remediate. Example navigation uses neutral labels while rendering original source bytes. Analysis findings decorate source only in the Analyse stage. Technical metadata and input paths are expandable; verification outcomes have plain-language labels and unexpected rows have explicit text markers. Remediation comparison becomes available after a completed analysis for the selected source. Verification remains independent of finding count. Source hash headers and backend orchestration are unchanged. No extra dependencies, executable inputs or study infrastructure were added.
+
+## Visual presentation update (6 December 2026)
+
+The local dashboard now uses a light paper/charcoal/rust visual system with a matching Monaco theme. Header, sidebar, stage navigation and Explore markup were revised; the scenario and source are adjacent on desktop and stacked on mobile. Workflow state, API contracts, source bytes and execution boundaries remain unchanged. No additional frontend dependencies were introduced.
+
+The subsequent user review changed this visual system to neutral dark graphite/grey with copper accents and a matching dark Monaco theme. The layout and execution contracts are unchanged.
