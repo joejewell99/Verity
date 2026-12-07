@@ -1,9 +1,5 @@
 # Development log
 
-## 7 December 2026 - Four progress-report figures
-
-Read the user's attached report and mapped four requested figures to its functional requirements. Captured the actual production frontend at 1680 x 1200 CSS pixels and 1.5 device scale, forwarding requests unchanged to the already running local backend on port 8081. No mocked responses, replacement DOM content or compositing. Fresh CodeQL analyses returned vulnerable=1 and corrected=0. Browser interactions exercised actual synthetic PostgreSQL seed/reset, eight-row deletion, restoration and corrected preservation, and asserted zero page errors. Inspected all four PNGs. Retained API results, original analysis evidence, exact source snapshots, run identifiers and a capture manifest under docs/evidence/report-20261207. Added report-ready captions and explicit requirement limitations. A convenience ZIP containing only the four PNGs and captions is in ignored .work/verity-report-screenshots.zip. The database finishes with all eight purchases present. No runtime code changes or new dependency were needed; existing tests/builds were not rerun because this milestone adds evidence and documentation only.
-
 ## 5 December 2026
 
 Inspected the empty workspace and available tools; preserved the complete supplied brief in PROJECT_CONTEXT.md and created agent instructions, actual architecture, implementation plan, README and results documentation.

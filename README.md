@@ -88,4 +88,4 @@ This invokes actual CodeQL and Docker/PostgreSQL, asserts both fixture outcomes,
 
 ## Version control
 
-Public project repository: [joejewell99/Verity](https://github.com/joejewell99/Verity). Work on main and commit/push meaningful validated milestones after reviewing staged files and updating documentation. Keep local credentials, tools, generated databases and run workspaces out of Git. Source fixtures and original evidence retain their exact bytes through .gitattributes so recorded source hashes remain reproducible.
+Public project repository: [joejewell99/Verity](https://github.com/joejewell99/Verity). Work on main and keep changes local unless the user explicitly requests a commit or push. Automatic commits and pushes are not authorised. Before authorised publication, review staged files and update documentation. Keep local credentials, tools, generated databases and run workspaces out of Git. Source fixtures and original evidence retain their exact bytes through .gitattributes so recorded source hashes remain reproducible.
