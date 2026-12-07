@@ -1,6 +1,7 @@
 import {useEffect,useRef} from 'react';
 import Editor,{loader} from '@monaco-editor/react';
-import * as monaco from 'monaco-editor';
+import * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
+import 'monaco-editor/esm/vs/basic-languages/python/python.contribution';
 import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
 import type {Example,Finding} from './types';
 (self as unknown as {MonacoEnvironment:object}).MonacoEnvironment={getWorker:()=>new EditorWorker()};

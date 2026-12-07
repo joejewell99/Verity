@@ -1,5 +1,7 @@
 # Current demonstration architecture
 
+Runtime cleanup (7 December 2026): the runner installs only Psycopg and its binary dependency; Flask is unnecessary because displayed fixtures are read and hashed, never imported. The runner image no longer copies the backend catalog. Evidence persistence uses the JDK JDBC API and PostgreSQL driver directly, without Spring JDBC or a connection pool. Monaco bundles its editor API and Python grammar only. Build tooling, tests and original research evidence remain available outside the runtime image.
+
 Spring Boot maps reviewed implementation IDs and three fixed actions to a restricted Compose runner. It can reach only simulation-db. The runner never imports the displayed Python application. It reads ordered before/after snapshots in one locked PostgreSQL transaction. Reset restores the seed. Delete removes all synthetic purchases for the vulnerable example and preserves them for the corrected example. React renders the returned database rows. CodeQL runs independently against the displayed local source. Historical execution evidence remains available separately.
 
 ## Earlier prototype architecture
