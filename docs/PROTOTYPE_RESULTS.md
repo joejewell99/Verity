@@ -1,5 +1,11 @@
 # Prototype results
 
+## 7 December 2026 - Progress-report screenshot evidence
+
+Four direct production-dashboard screenshots and report captions are retained in [report evidence](evidence/report-20261207/captions.txt). Fresh live CodeQL analyses reported one vulnerable finding and zero corrected findings. Actual isolated PostgreSQL operations restored eight purchases, deleted eight in the vulnerable consequence simulation, restored them and preserved all eight in the corrected simulation. The browser reported no uncaught page errors. Captures show analysis/data-flow navigation, the browser-only input preview, before/after record loss and side-by-side remediation with both static result counts. Run JSON, capture metadata, original SARIF and source snapshots are retained alongside the figures. No source or presentation code was changed for the screenshots.
+
+The preview is a destructive stacked-statement-style example; it is not executed. The runner performs a fixed synthetic-row deletion, not DROP DATABASE or execution of the displayed Python. These manually authored fixtures do not satisfy the supplied report's AI-generated dataset requirement; GitHub retrieval and multiple current selectable consequence scenarios remain incomplete. Captions map visible features to the supplied requirements without claiming complete requirement coverage or educational effectiveness.
+
 ## 5 December 2026 — CodeQL feasibility
 
 Repository was initially empty, with no existing configuration or documentation. This session preserves the supplied brief verbatim in PROJECT_CONTEXT.md.

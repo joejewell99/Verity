@@ -1,0 +1,24 @@
+Verity progress-report figures - 7 December 2026
+
+Figure 1. Interactive analysis dashboard and genuine CodeQL finding.
+The dashboard displays the reviewed vulnerable Python example, highlights the reported SQL execution location and presents the official py/sql-injection finding with navigable input-flow locations. The finding identifies a potential weakness; it is not a confirmed exploit. Supports FR3, FR4, FR9 and FR13.
+File: 01-dashboard-codeql.png
+
+Figure 2. Controlled demonstration input and initial synthetic database state.
+The interface previews a destructive, stacked-statement-style SQL injection string beside eight synthetic purchase records. The quote, semicolon and comment illustrate an attempt to end a value, introduce another SQL statement and comment out trailing text. This string remains in the browser and is not submitted for execution. The current demonstration invokes a predefined operation rather than executing DROP DATABASE or the displayed Python application. Supports the interaction and synthetic-demonstration aspects of FR6 and FR9, and the transparency required by FR11.
+File: 02-input-preview-and-seed.png
+
+Figure 3. Before-and-after visualisation of simulated transaction loss.
+The demonstration displays all eight prior purchases as deleted and the current PostgreSQL table as empty. These are actual snapshots around a predefined DELETE operation on the disposable synthetic database. They illustrate potential record loss and do not establish that the previewed input exploits the displayed application. Supports FR6, FR8, FR9 and FR11; illustrates one consequence relevant to FR7 without establishing coverage of multiple consequence scenarios.
+File: 03-simulated-loss-before-after.png
+
+Figure 4. Vulnerable and corrected implementation comparison.
+The remediation stage contrasts interpolated SQL with parameterised execution and explains separating input values from SQL instructions. The code-check summaries show one potential weakness for implementation A and zero for implementation B from fresh CodeQL runs. Zero findings do not establish security. Supports FR10 and the implementation-comparison aspect of FR15; this figure does not show side-by-side runtime outcomes.
+File: 04-remediation-comparison.png
+
+Scope and evidence notes
+These are direct screenshots of the running production frontend, with live requests forwarded unchanged to the local backend on port 8081. No API response fixtures, replacement page content or image compositing were used. Source revision: 305140c087a90291c8c21fbb15e34003ee9c7a51. Capture metadata and actual API results accompany the images. The corrected consequence simulation was also exercised, preserving all eight purchases; that result is retained as JSON rather than a fifth screenshot. The final synthetic database state contains eight purchases.
+
+These figures demonstrate implemented prototype features, not fulfilment of every Must requirement in the supplied report. FR1 remains incomplete because these examples are manually authored rather than documented AI-generated samples. FR2 (GitHub source retrieval) is not implemented. FR5 supports inspection before analysis but has no recorded prediction/assessment mechanism. FR7 does not yet provide multiple selectable consequence scenarios in the current dashboard. FR12 is supported by retained source, analysis and demonstration evidence; these screenshots alone are not the complete provenance record. No participant-study or learning-effectiveness claim follows from the captures.
+
+Suggested use: use all four figures in this order, with the captions above. PNGs are captured at 1.5 device scale for clear report reproduction. Use a full-width or landscape page where needed to keep source and table text readable.

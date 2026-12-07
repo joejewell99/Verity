@@ -1,0 +1,120 @@
+{
+  "examples": [
+    {
+      "id": "vulnerable",
+      "name": "Vulnerable implementation",
+      "description": "Synthetic purchase-history removal",
+      "language": "python",
+      "filename": "app.py",
+      "sourceDirectory": "examples/vulnerable",
+      "provider": "local",
+      "authorship": "Manually authored laboratory purchase-history fixture",
+      "implementationType": "vulnerable",
+      "scenarioId": "transaction-history-deletion",
+      "remediation": "Interpolating the product lets input change which purchases are deleted."
+    },
+    {
+      "id": "corrected",
+      "name": "Corrected implementation",
+      "description": "Synthetic purchase-history removal",
+      "language": "python",
+      "filename": "app.py",
+      "sourceDirectory": "examples/corrected",
+      "provider": "local",
+      "authorship": "Manually authored laboratory purchase-history fixture",
+      "implementationType": "corrected",
+      "scenarioId": "transaction-history-deletion",
+      "remediation": "Bind customer and product separately so the product remains a literal value."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "transaction-history-deletion",
+      "name": "Shopping transaction history",
+      "vulnerabilityCategory": "SQL injection",
+      "ruleIds": [
+        "py/sql-injection"
+      ],
+      "procedure": "transaction-deletion-v1",
+      "seedFile": "verification/database/reset.sql",
+      "initialConditions": "Reset restores eight synthetic purchases across three customers.",
+      "intendedBehaviour": "Customer 1 removes one selected product from their purchase history.",
+      "securityProperty": "Only matching purchases belonging to customer 1 may be removed.",
+      "expectedBehaviour": "The vulnerable demonstration removes current purchases. The corrected demonstration preserves them.",
+      "evaluationMethod": "Compare database snapshots around the predefined operation.",
+      "permittedOwnerId": 1,
+      "ordinaryInput": "Canvas backpack",
+      "testInput": "",
+      "expectedOrdinaryRecords": [],
+      "expectedRecords": [],
+      "initialRecords": [
+        {
+          "order_id": 1001,
+          "customer_id": 1,
+          "product_name": "Canvas backpack",
+          "purchase_date": "2026-10-02",
+          "purchase_amount": "34.99",
+          "order_status": "Delivered"
+        },
+        {
+          "order_id": 1002,
+          "customer_id": 1,
+          "product_name": "Desk lamp",
+          "purchase_date": "2026-10-08",
+          "purchase_amount": "22.50",
+          "order_status": "Delivered"
+        },
+        {
+          "order_id": 1003,
+          "customer_id": 1,
+          "product_name": "Running shoes",
+          "purchase_date": "2026-10-15",
+          "purchase_amount": "59.00",
+          "order_status": "Delivered"
+        },
+        {
+          "order_id": 1004,
+          "customer_id": 1,
+          "product_name": "Travel mug",
+          "purchase_date": "2026-11-01",
+          "purchase_amount": "12.95",
+          "order_status": "Delivered"
+        },
+        {
+          "order_id": 1005,
+          "customer_id": 2,
+          "product_name": "Wireless mouse",
+          "purchase_date": "2026-10-05",
+          "purchase_amount": "18.99",
+          "order_status": "Delivered"
+        },
+        {
+          "order_id": 1006,
+          "customer_id": 2,
+          "product_name": "Notebook set",
+          "purchase_date": "2026-10-20",
+          "purchase_amount": "9.50",
+          "order_status": "Delivered"
+        },
+        {
+          "order_id": 1007,
+          "customer_id": 3,
+          "product_name": "Winter scarf",
+          "purchase_date": "2026-11-03",
+          "purchase_amount": "16.00",
+          "order_status": "Delivered"
+        },
+        {
+          "order_id": 1008,
+          "customer_id": 3,
+          "product_name": "USB desk fan",
+          "purchase_date": "2026-11-08",
+          "purchase_amount": "14.75",
+          "order_status": "Delivered"
+        }
+      ],
+      "inputExplanation": "The product arrives in the shopping form and reaches the DELETE statement.",
+      "databaseExplanation": "A fixed database operation illustrates potential record loss."
+    }
+  ]
+}

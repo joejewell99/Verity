@@ -1,0 +1,236 @@
+{
+  "runId": "cc567224-692d-45e3-b3df-d38a1f129543",
+  "exampleId": "corrected",
+  "sourceHash": "e22f139c4295a9656903b5d483adc44ae39746fee1ae1d0960afabc9acf19b5c",
+  "scenarioId": "transaction-history-deletion",
+  "createdAt": "2026-12-07T19:51:27.380646800Z",
+  "expectedBehaviour": "The vulnerable demonstration removes current purchases. The corrected demonstration preserves them.",
+  "scenario": {
+    "id": "transaction-history-deletion",
+    "name": "Shopping transaction history",
+    "vulnerabilityCategory": "SQL injection",
+    "ruleIds": [
+      "py/sql-injection"
+    ],
+    "procedure": "transaction-deletion-v1",
+    "seedFile": "verification/database/reset.sql",
+    "initialConditions": "Reset restores eight synthetic purchases across three customers.",
+    "intendedBehaviour": "Customer 1 removes one selected product from their purchase history.",
+    "securityProperty": "Only matching purchases belonging to customer 1 may be removed.",
+    "expectedBehaviour": "The vulnerable demonstration removes current purchases. The corrected demonstration preserves them.",
+    "evaluationMethod": "Compare database snapshots around the predefined operation.",
+    "permittedOwnerId": 1,
+    "ordinaryInput": "Canvas backpack",
+    "testInput": "",
+    "expectedOrdinaryRecords": [],
+    "expectedRecords": [],
+    "inputExplanation": "The product arrives in the shopping form and reaches the DELETE statement.",
+    "databaseExplanation": "A fixed database operation illustrates potential record loss.",
+    "initialRecords": [
+      {
+        "order_id": 1001,
+        "customer_id": 1,
+        "product_name": "Canvas backpack",
+        "purchase_date": "2026-10-02",
+        "purchase_amount": "34.99",
+        "order_status": "Delivered"
+      },
+      {
+        "order_id": 1002,
+        "customer_id": 1,
+        "product_name": "Desk lamp",
+        "purchase_date": "2026-10-08",
+        "purchase_amount": "22.50",
+        "order_status": "Delivered"
+      },
+      {
+        "order_id": 1003,
+        "customer_id": 1,
+        "product_name": "Running shoes",
+        "purchase_date": "2026-10-15",
+        "purchase_amount": "59.00",
+        "order_status": "Delivered"
+      },
+      {
+        "order_id": 1004,
+        "customer_id": 1,
+        "product_name": "Travel mug",
+        "purchase_date": "2026-11-01",
+        "purchase_amount": "12.95",
+        "order_status": "Delivered"
+      },
+      {
+        "order_id": 1005,
+        "customer_id": 2,
+        "product_name": "Wireless mouse",
+        "purchase_date": "2026-10-05",
+        "purchase_amount": "18.99",
+        "order_status": "Delivered"
+      },
+      {
+        "order_id": 1006,
+        "customer_id": 2,
+        "product_name": "Notebook set",
+        "purchase_date": "2026-10-20",
+        "purchase_amount": "9.50",
+        "order_status": "Delivered"
+      },
+      {
+        "order_id": 1007,
+        "customer_id": 3,
+        "product_name": "Winter scarf",
+        "purchase_date": "2026-11-03",
+        "purchase_amount": "16.00",
+        "order_status": "Delivered"
+      },
+      {
+        "order_id": 1008,
+        "customer_id": 3,
+        "product_name": "USB desk fan",
+        "purchase_date": "2026-11-08",
+        "purchase_amount": "14.75",
+        "order_status": "Delivered"
+      }
+    ]
+  },
+  "catalogHash": "0e8d18ae0ef6432f34e8f5de78e1f44a165dd3645ce3650099cb4d6b5435a5c0",
+  "sourceProvider": "local",
+  "authorship": "Manually authored laboratory purchase-history fixture",
+  "before": [
+    {
+      "order_id": 1001,
+      "customer_id": 1,
+      "product_name": "Canvas backpack",
+      "purchase_date": "2026-10-02",
+      "purchase_amount": "34.99",
+      "order_status": "Delivered"
+    },
+    {
+      "order_id": 1002,
+      "customer_id": 1,
+      "product_name": "Desk lamp",
+      "purchase_date": "2026-10-08",
+      "purchase_amount": "22.50",
+      "order_status": "Delivered"
+    },
+    {
+      "order_id": 1003,
+      "customer_id": 1,
+      "product_name": "Running shoes",
+      "purchase_date": "2026-10-15",
+      "purchase_amount": "59.00",
+      "order_status": "Delivered"
+    },
+    {
+      "order_id": 1004,
+      "customer_id": 1,
+      "product_name": "Travel mug",
+      "purchase_date": "2026-11-01",
+      "purchase_amount": "12.95",
+      "order_status": "Delivered"
+    },
+    {
+      "order_id": 1005,
+      "customer_id": 2,
+      "product_name": "Wireless mouse",
+      "purchase_date": "2026-10-05",
+      "purchase_amount": "18.99",
+      "order_status": "Delivered"
+    },
+    {
+      "order_id": 1006,
+      "customer_id": 2,
+      "product_name": "Notebook set",
+      "purchase_date": "2026-10-20",
+      "purchase_amount": "9.50",
+      "order_status": "Delivered"
+    },
+    {
+      "order_id": 1007,
+      "customer_id": 3,
+      "product_name": "Winter scarf",
+      "purchase_date": "2026-11-03",
+      "purchase_amount": "16.00",
+      "order_status": "Delivered"
+    },
+    {
+      "order_id": 1008,
+      "customer_id": 3,
+      "product_name": "USB desk fan",
+      "purchase_date": "2026-11-08",
+      "purchase_amount": "14.75",
+      "order_status": "Delivered"
+    }
+  ],
+  "after": [
+    {
+      "order_id": 1001,
+      "customer_id": 1,
+      "product_name": "Canvas backpack",
+      "purchase_date": "2026-10-02",
+      "purchase_amount": "34.99",
+      "order_status": "Delivered"
+    },
+    {
+      "order_id": 1002,
+      "customer_id": 1,
+      "product_name": "Desk lamp",
+      "purchase_date": "2026-10-08",
+      "purchase_amount": "22.50",
+      "order_status": "Delivered"
+    },
+    {
+      "order_id": 1003,
+      "customer_id": 1,
+      "product_name": "Running shoes",
+      "purchase_date": "2026-10-15",
+      "purchase_amount": "59.00",
+      "order_status": "Delivered"
+    },
+    {
+      "order_id": 1004,
+      "customer_id": 1,
+      "product_name": "Travel mug",
+      "purchase_date": "2026-11-01",
+      "purchase_amount": "12.95",
+      "order_status": "Delivered"
+    },
+    {
+      "order_id": 1005,
+      "customer_id": 2,
+      "product_name": "Wireless mouse",
+      "purchase_date": "2026-10-05",
+      "purchase_amount": "18.99",
+      "order_status": "Delivered"
+    },
+    {
+      "order_id": 1006,
+      "customer_id": 2,
+      "product_name": "Notebook set",
+      "purchase_date": "2026-10-20",
+      "purchase_amount": "9.50",
+      "order_status": "Delivered"
+    },
+    {
+      "order_id": 1007,
+      "customer_id": 3,
+      "product_name": "Winter scarf",
+      "purchase_date": "2026-11-03",
+      "purchase_amount": "16.00",
+      "order_status": "Delivered"
+    },
+    {
+      "order_id": 1008,
+      "customer_id": 3,
+      "product_name": "USB desk fan",
+      "purchase_date": "2026-11-08",
+      "purchase_amount": "14.75",
+      "order_status": "Delivered"
+    }
+  ],
+  "deletedCount": 0,
+  "outcome": "EXPECTED_PROTECTION",
+  "status": "COMPLETED",
+  "duration": 2488,
+  "persistenceStatus": "SAVED"
+}
