@@ -19,7 +19,7 @@ public class Catalog {
         String procedure, String seedFile, String initialConditions, String intendedBehaviour,
         String securityProperty, String expectedBehaviour, String evaluationMethod, int permittedOwnerId,
         String ordinaryInput, String testInput, List<Row> expectedOrdinaryRecords, List<Row> expectedRecords,
-        String inputExplanation, String databaseExplanation) {}
+        String inputExplanation, String databaseExplanation, List<Map<String,Object>> initialRecords) {}
     public record Configuration(List<Definition> examples, List<Scenario> scenarios) {}
     private final Path root;
     private final byte[] snapshot;

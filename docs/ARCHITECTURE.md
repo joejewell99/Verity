@@ -1,3 +1,9 @@
+# Current demonstration architecture
+
+Spring Boot maps reviewed implementation IDs and three fixed actions to a restricted Compose runner. It can reach only simulation-db. The runner never imports the displayed Python application. It reads ordered before/after snapshots in one locked PostgreSQL transaction. Reset restores the seed. Delete removes all synthetic purchases for the vulnerable example and preserves them for the corrected example. React renders the returned database rows. CodeQL runs independently against the displayed local source. Historical execution evidence remains available separately.
+
+## Earlier prototype architecture
+
 ﻿# Implemented architecture
 
 The local full-stack prototype is implemented. PROJECT_CONTEXT.md preserves the original research brief; FULL_STACK_BRIEF.md preserves the subsequent implementation request. Fixtures are manually authored and were modified from Psycopg2 to Psycopg 3; older evidence retains its original snapshots.

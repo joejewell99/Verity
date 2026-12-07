@@ -59,3 +59,7 @@ TypeScript/Vite production build passed with the existing Monaco bundle warning.
 ### Dark theme revision
 
 Changed the workbench to a dark theme, then removed olive/green casts at the user's request. Surfaces and secondary text use neutral graphite/grey; copper remains the accent. Monaco uses a matching dark theme with warm neutral strings. Fixed Windows-1252 corruption in UI punctuation found during screenshot review. Headless Chrome regression checks passed with replayed evidence and no mobile document overflow. No commits or pushes were made.
+
+## 7 December 2026 - Transaction-loss consequence simulation
+
+The reviewed purchase fixtures support separate static analysis and simulated deletion. The live workflow observed eight seed rows, eight deletions, an empty repeat and deterministic restoration. The corrected demonstration preserved the seeded records. Real CodeQL reported one vulnerable finding and zero corrected findings. Maven tests, the TypeScript/Vite build and a Chrome dashboard exercise passed. Docker inspection showed separate application and simulation networks. These results illustrate potential loss and expected protection; neither demonstration executes the displayed application. Earlier evidence above describes the previous experiments.

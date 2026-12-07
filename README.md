@@ -1,6 +1,6 @@
 ﻿# Verity
 
-Local research prototype connecting React/Monaco, Spring Boot, real CodeQL SQL injection findings and controlled Python/PostgreSQL verification. Only two reviewed synthetic examples are supported.
+Local research prototype connecting React/Monaco, Spring Boot, real CodeQL SQL injection findings and controlled PostgreSQL consequence simulations. Only two reviewed synthetic examples are supported.
 
 ## Start on Windows
 
@@ -26,11 +26,11 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open **http://127.0.0.1:5173**. Select vulnerable, click **Analyse Code**, inspect the finding and data-flow steps, then **Run Verification**. Select corrected and repeat. The comparison panel retains both outcomes while the page remains open. Results are real backend responses.
+Open **http://127.0.0.1:5173**. Select an implementation and use Analyse to inspect real CodeQL findings and paths. Open Demonstrate and select Reset Database to restore eight synthetic purchases. Drop Database models transaction loss by deleting only the synthetic rows for the vulnerable example. For the corrected example the runner reads the rows and preserves them. Both views show PostgreSQL snapshots. The simulation does not establish exploitability or verify remediation.
 
 This workspace already has a generated ignored .env with distinct passwords and built database/runner images. The backend launcher loads approved .env settings, sets VERITY_ROOT and enables PostgreSQL retention. Direct `cd backend; mvn spring-boot:run` defaults to local evidence only unless VERITY_PERSIST=true is exported. Spring does not automatically read .env. Configuration: CODEQL_PATH, CODEQL_QUERY_PACK, VERITY_ROOT, APP_DATABASE_URL, APP_DATABASE_USER, APP_DATABASE_PASSWORD, VERITY_PERSIST and PORT. Changing .env does not change the password inside an already initialised database volume.
 
-## Observed results
+## Historical results for the earlier record lookup fixtures
 
 | Implementation | CodeQL findings | Ordinary Welcome lookup | Fixed security test |
 | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ $env:DOCKER_CONFIG=Join-Path (Get-Location) '.work/docker-config'
 
 Start Docker Desktop if the engine pipe is missing. Backend needs permission to invoke Docker and access the CodeQL cache. Errors appear explicitly; logs are in .work/evidence. Analysis takes tens of seconds. Keep this unauthenticated development prototype local.
 
-Stop React/Spring with Ctrl+C. `docker compose stop` stops databases while preserving application evidence. Simulation records reset on every verification. Local evidence also remains under ignored .work/evidence, with source snapshots, hashes, commands and SARIF. No expiry policy exists yet.
+Stop React/Spring with Ctrl+C. `docker compose stop` stops databases while preserving application evidence. Simulation rows persist between actions until reset or the disposable database stops. Local evidence also remains under ignored .work/evidence, with source snapshots, hashes, commands and SARIF. No expiry policy exists yet.
 
 ## Checks and API
 
@@ -70,11 +70,11 @@ cd ../frontend
 npm.cmd run build
 ```
 
-GET /api/health, /api/examples, /api/examples/{id}, /api/examples/{id}/source, /api/tools/codeql/status. POST /api/analysis/{id}, /api/verification/{id}. GET /api/analysis/runs/{uuid}, /api/verification/runs/{uuid}. IDs are only vulnerable/corrected. Requests are synchronous with bounded subprocesses. The standalone static experiment remains available as `scripts/analyse-examples.ps1 -QueryPack 1.9.2`.
+GET /api/health, /api/examples, /api/examples/{id}, /api/examples/{id}/source, /api/tools/codeql/status. POST /api/analysis/{id}, /api/simulations/{id}/{state|delete|reset}. GET /api/simulation/runs/{uuid}, /api/analysis/runs/{uuid}, /api/verification/runs/{uuid}. IDs are only vulnerable/corrected. Requests are synchronous with bounded subprocesses. The standalone static experiment remains available as `scripts/analyse-examples.ps1 -QueryPack 1.9.2`.
 
 ## Reviewed catalog and integration checks
 
-config/catalog.json defines the supported local examples, provenance, scenario association, independent expected records and explanations. Adding a reviewed example does not require frontend branches. Only the implemented owner-records-v1 verification procedure is executable. New procedures require reviewed runner code. Restart Spring Boot and rebuild the runner after changing the catalog; rebuild after source changes. The backend rejects mismatched runner source/catalog hashes. The dashboard sends its displayed source hash and receives HTTP 409 if the on-disk source changed; reload the dashboard after edits.
+The catalog links reviewed examples to CodeQL rules and demonstration scenarios. The backend selects a fixed runner command. The runner checks the fixture hash before connecting to the isolated simulation service. Initialisation, operation and snapshots share a transaction and an advisory lock. Only deletion is implemented.
 
 Python dependencies are pinned in verification/runner/requirements.txt and installed inside the runner image; host Python packages are not required for the web demonstration. No GitHub retrieval or arbitrary executable input is supported.
 

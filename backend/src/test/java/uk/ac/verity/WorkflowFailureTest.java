@@ -34,16 +34,16 @@ class WorkflowFailureTest {
             var processes=mock(ProcessService.class);
             if(timeout) when(processes.run(anyList(),any(),any(),any())).thenThrow(new java.io.IOException("Process timed out"));
             else when(processes.run(anyList(),any(),any(),any())).thenReturn(new ProcessService.Result(1,"failed"));
-            var result=new VerificationService(examples,processes,mapper,evidence(examples,mapper)).verify("corrected");
-            assertEquals("EXECUTION_FAILED",result.get("outcome"));
+            var result=new VerificationService(examples,processes,mapper,evidence(examples,mapper)).simulate("corrected","delete");
+            assertEquals("SIMULATION_FAILED",result.get("outcome"));
             verify(processes,times(2)).run(anyList(),any(),any(),any());
         }
     }
     @Test void staleExecutedSourceFailsEvenWhenRunnerExitsSuccessfully() throws Exception {
         var examples=TestExamples.create(); var mapper=new ObjectMapper(); var processes=mock(ProcessService.class);
         when(processes.run(anyList(),any(),any(),any())).thenReturn(new ProcessService.Result(0,"{\"exampleId\":\"corrected\",\"sourceHash\":\"stale\"}"));
-        var result=new VerificationService(examples,processes,mapper,evidence(examples,mapper)).verify("corrected");
-        assertEquals("EXECUTION_FAILED",result.get("outcome"));
+        var result=new VerificationService(examples,processes,mapper,evidence(examples,mapper)).simulate("corrected","delete");
+        assertEquals("SIMULATION_FAILED",result.get("outcome"));
         assertTrue(result.get("errorMessage").toString().contains("differs"));
     }
     @Test void apiServesCatalogAndRejectsUnknownOrStaleRequests() throws Exception {
@@ -52,7 +52,7 @@ class WorkflowFailureTest {
         var mvc=MockMvcBuilders.standaloneSetup(new ApiController(examples,analysis,verification,mock(EvidenceService.class))).build();
         mvc.perform(get("/api/examples")).andExpect(status().isOk()).andExpect(jsonPath("$[0].sourceHash").isNotEmpty());
         mvc.perform(get("/api/examples/not-reviewed")).andExpect(status().isNotFound());
-        mvc.perform(post("/api/verification/corrected").header("X-Source-Hash","stale")).andExpect(status().isConflict());
+        mvc.perform(post("/api/simulations/corrected/delete").header("X-Source-Hash","stale")).andExpect(status().isConflict());
         mvc.perform(post("/api/analysis/corrected").header("X-Source-Hash","stale")).andExpect(status().isConflict());
         verifyNoInteractions(analysis,verification);
     }

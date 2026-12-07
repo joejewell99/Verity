@@ -17,7 +17,12 @@ public class ApiController {
     @GetMapping("/examples/{id}/source") public Object source(@PathVariable String id) throws Exception { return examples.get(id); }
     @GetMapping("/tools/codeql/status") public Object status() { return analysis.status(); }
     @PostMapping("/analysis/{id}") public Object analyse(@PathVariable String id, @RequestHeader(value="X-Source-Hash", required=false) String hash) throws Exception { checkRevision(id,hash); return analysis.analyse(id); }
-    @PostMapping("/verification/{id}") public Object verify(@PathVariable String id, @RequestHeader(value="X-Source-Hash", required=false) String hash) throws Exception { checkRevision(id,hash); return verification.verify(id); }
+    @PostMapping("/simulations/{id}/{action}") public Object simulate(@PathVariable String id, @PathVariable String action, @RequestHeader(value="X-Source-Hash", required=false) String hash) throws Exception {
+        checkRevision(id,hash);
+        if (!Set.of("state","reset","delete").contains(action)) throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.BAD_REQUEST,"Unknown demonstration operation");
+        return verification.simulate(id,action);
+    }
+    @GetMapping("/simulation/runs/{id}") public Object simulationRun(@PathVariable String id) throws Exception { return evidence.get("simulation",id); }
     private void checkRevision(String id, String hash) throws Exception {
         if(hash!=null && !hash.equals(examples.get(id).sourceHash())) throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.CONFLICT,"Source changed; reload examples before running");
     }
