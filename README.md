@@ -26,7 +26,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open **http://127.0.0.1:5173**. Select an implementation and use Analyse to inspect real CodeQL findings and paths. Open Demonstrate and select Reset Database to restore eight synthetic purchases. Drop Database models transaction loss by deleting only the synthetic rows for the vulnerable example. For the corrected example the runner reads the rows and preserves them. Both views show PostgreSQL snapshots. The simulation does not establish exploitability or verify remediation.
+Open **http://127.0.0.1:5173**. Select an implementation and use Analyse to inspect real CodeQL findings and paths. Open Demonstrate and select Reset Database to restore eight synthetic purchases. Select Drop Database to preview the example input, then press Enter in the focused field. The preview stays in the browser. The demonstration models transaction loss by deleting only the synthetic rows for the vulnerable example. For the corrected example the runner reads the rows and preserves them. Both views show PostgreSQL snapshots. The simulation does not establish exploitability or verify remediation.
 
 This workspace already has a generated ignored .env with distinct passwords and built database/runner images. The backend launcher loads approved .env settings, sets VERITY_ROOT and enables PostgreSQL retention. Direct `cd backend; mvn spring-boot:run` defaults to local evidence only unless VERITY_PERSIST=true is exported. Spring does not automatically read .env. Configuration: CODEQL_PATH, CODEQL_QUERY_PACK, VERITY_ROOT, APP_DATABASE_URL, APP_DATABASE_USER, APP_DATABASE_PASSWORD, VERITY_PERSIST and PORT. Changing .env does not change the password inside an already initialised database volume.
 
