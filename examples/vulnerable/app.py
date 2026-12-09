@@ -1,4 +1,3 @@
-"""Manually authored vulnerable purchase-history fixture. Never deploy."""
 import os
 
 import psycopg
@@ -9,7 +8,6 @@ app = Flask(__name__)
 
 @app.post("/history/remove")
 def remove_history():
-    # Fixed synthetic identity; remove only the selected purchase from history.
     customer_id = 1
     product = request.form.get("product", "Canvas backpack")
     with psycopg.connect(os.environ["VERITY_SIMULATION_DSN"]) as connection:

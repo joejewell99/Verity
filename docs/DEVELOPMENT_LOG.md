@@ -1,5 +1,9 @@
 # Development log
 
+## 7 December 2026 - Four progress-report figures
+
+Read the user's attached report and mapped four requested figures to its functional requirements. Captured the actual production frontend at 1680 x 1200 CSS pixels and 1.5 device scale, forwarding requests unchanged to the already running local backend on port 8081. No mocked responses, replacement DOM content or compositing. Fresh CodeQL analyses returned vulnerable=1 and corrected=0. Browser interactions exercised actual synthetic PostgreSQL seed/reset, eight-row deletion, restoration and corrected preservation, and asserted zero page errors. Inspected all four PNGs. Retained API results, original analysis evidence, exact source snapshots, run identifiers and a capture manifest under docs/evidence/report-20261207. Added report-ready captions and explicit requirement limitations. A convenience ZIP containing only the four PNGs and captions is in ignored .work/verity-report-screenshots.zip. The database finishes with all eight purchases present. No runtime code changes or new dependency were needed; existing tests/builds were not rerun because this milestone adds evidence and documentation only.
+
 ## 5 December 2026
 
 Inspected the empty workspace and available tools; preserved the complete supplied brief in PROJECT_CONTEXT.md and created agent instructions, actual architecture, implementation plan, README and results documentation.
@@ -71,3 +75,31 @@ Removed Flask from the restricted runner requirements and the unused catalog COP
 Deleted five ignored local review PNGs, four one-off Python editing scripts and a scratch access-check file. Kept original tracked research evidence (including its three referenced screenshots), source snapshots, CodeQL tools, startup/build configuration and useful tests. These support reproducibility and maintaining the application; they are not all runtime inputs. No credentials or generated databases were added.
 
 Validation: nine Maven tests and backend packaging passed; TypeScript/Vite production build passed. Initial runner rebuild failed because Docker Desktop was stopped. Started the installed application and rebuilt successfully through scripts/start-infrastructure.ps1 with the documented legacy builder setting. Started the updated backend through scripts/start-backend.ps1 on port 8081. Actual PostgreSQL reset, corrected preservation, vulnerable eight-row deletion and final reset passed with SAVED evidence persistence. Production-build Chrome check passed Monaco rendering, asynchronously loaded Python token colours, live simulation display and zero page errors. Browser harness initially closed with a pending CodeQL status request and checked colours before grammar loading; teardown and readiness were corrected before the passing run. No new CodeQL analysis or educational-effectiveness claim is made by this cleanup.
+# 9 December 2026 - Progress-report interface scope
+
+Consolidated the remaining Explore prompt and action into a compact toolbar above the full-width editor, with a copper outline button and stacked mobile layout. Recent presentation edits also remove the provenance disclosure and scenario copy, rename stage 03 to Simulate and its heading to YOU ARE THE ATTACKER, and add a search-icon submit control to the mock shop. Database result panels now appear only after a simulation; reset clears them. Original retained evidence remains unchanged.
+
+Removed the red before/current summary banner. The “Current database” panel now always uses the after snapshot rather than showing the pre-simulation state under a current-state heading. The separate attack-result panel retains removed-record comparison evidence.
+
+Renamed comparison headings to “Current database” (explicitly marked as before the simulation) and “Database after SQL injection attack”. Reset now shows only the restored current database, clearing the comparison display. The existing simulation disclosure remains visible; the heading does not signify actual execution of the input SQL.
+
+Replaced ambiguous deletion tables with explicit Before and After snapshots and a before/current count summary. Before rows remain unmodified. After shows the actual remaining count and rows, with red struck-through removed rows separately labelled as comparison evidence, not current database contents. Removed rows are derived from order IDs absent from the after snapshot.
+
+At the user's request, the mini shop now shows all customers' purchases rather than filtering to customer 1. Each card identifies the customer. This is a synthetic all-customer transaction-history display, not an authenticated customer's account; the underlying Python fixture still uses customer 1 for its intended removal operation.
+
+Set the mock shop viewport to 390px with internal vertical scrolling and contained scroll behaviour. Purchase cards already derive from the latest simulation response's after snapshot: deletion removes them from the shop and reset restores them without separate mock data.
+
+Updated the mock shop to a Store.com header with purchase-history navigation, basket and default account icons, and a white purchase-list surface. The field now searches customer 1's product names locally on Enter; the exact predefined injection still triggers the fixed deletion simulation. Reset clears the search. This visual search interaction does not execute the displayed Python removal endpoint. Frontend production build passed with the existing bundle warning.
+
+Revised the mini shop following user clarification: customer 1's purchase cards and editable removal form sit inside the mock site; all-customer database snapshots and simulation controls sit outside it. Only the exact predefined injection example triggers the existing fixed operation. Other submissions show an unsupported-input message and perform no operation. Input remains browser-local. This presents the attacker interaction separately from the database observer view.
+
+The demonstration now sits inside a small scrollable shop page with purchase-history data, a product field and a Remove purchase submit button. Removed the Enter instruction. The example-input control only fills the field; submission triggers the existing fixed simulation, and Reset Database retains its previous behaviour. A short simulation note distinguishes the preview from executed SQL. No arbitrary input or execution was introduced.
+
+Finding presentation now exposes the SARIF rule fullDescription as a “Why this matters” explanation when supplied. Result-message SARIF numeric links are displayed as plain text. A compact path groups repeated file/line locations and shows actual source excerpts with clickable navigation; all original steps remain in expandable CodeQL details. “Show me why” opens the existing simulation (zero findings uses “Explore the simulation”). Nine backend tests and the frontend build passed; existing bundle warning remains. Backend restarted to load the parser change. No new CodeQL or security experiment was run.
+
+Simplified the Analyse stage heading to “Discover the issue” and removed its two introductory paragraphs. Its action button now follows the dark outlined, copper-accented demonstration controls. Analysis behaviour is unchanged.
+
+Follow-up: removed module docstrings and inline comments from both current Python fixtures, renamed visible dataset titles to “purchase history dataset example”, and removed the sidebar tagline. Executable statements are unchanged; original evidence snapshots are preserved. Frontend production build passed with the existing bundle warning and the runner was rebuilt for the updated source hashes. Analysis must be rerun to obtain findings for the new line locations.
+
+Removed the Remediate screen and comparison guidance, the top branding bar, and sidebar method, connection and footer content at the user's request. Implementation selection uses neutral A/B labels and the demonstration no longer displays catalog names revealing the variant. Source fixture docstrings now use identical neutral wording; original experimental snapshots remain unchanged. Rebuild the runner to match the updated source hashes. Analysis and fixed consequence operations remain available; this is not participant blinding or an educational-effectiveness result.
+

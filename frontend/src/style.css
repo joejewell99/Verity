@@ -1,4 +1,63 @@
 @charset "UTF-8";
+.findings > .finding-alert {display: flex; align-items: center; gap: 8px; color: #f48771; font-weight: 400}
+.finding-alert > span {display: inline-flex; flex-shrink: 0}
+.findings > .finding-clear {color: #89c58b}
+.findings > .finding-caveat {color: var(--muted); font-size: 12px}
+.findings > .explore-why {background: var(--paper); color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 9px 16px; font-family: inherit; font-weight: 600; font-size: 14px}
+.findings > .explore-why:hover {background: #292929}
+.explore-workbench:has(.reading-prompt) {grid-template-columns: minmax(0, 1fr); gap: 20px}
+.explore-workbench .task-brief {display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)}
+.explore-workbench .reading-prompt {margin: 0; max-width: 540px}
+.explore-workbench .reading-prompt p {margin: 6px 0 0; font-size: 14px}
+.explore-workbench .task-brief > button {width: auto; min-width: 0; flex-shrink: 0; align-self: center; gap: 24px; padding: 12px 16px; background: var(--paper); border: 1px solid var(--accent); color: var(--accent); border-radius: 4px}
+.explore-workbench .task-brief > button:hover {background: #292929}
+@media(max-width: 700px) {.explore-workbench .task-brief {flex-direction: column; align-items: flex-start; gap: 16px}.explore-workbench .task-brief > button {align-self: flex-start}}
+.shop-search {position: relative}
+.shop-frame .shop-search input {padding-right: 54px}
+.shop-search > button {position: absolute; right: 5px; top: 5px; bottom: 5px; display: grid; place-items: center; width: 40px; padding: 0; background: transparent; border: 0; color: #555; border-radius: 4px}
+.shop-search > button:hover:enabled {background: #e7e7e7; color: #222}
+.database-summary {display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; border: 1px solid var(--line); padding: 20px; margin: 20px 0}
+.database-summary strong {font-size: 24px}
+.database-summary.has-loss {border-color: #b65353; background: #3b2020; color: #ffb4b4}
+.database-comparison {display: grid; gap: 24px}
+.database-snapshot {border: 1px solid var(--line); padding: 20px; min-width: 0}
+.database-after-loss {border-color: #b65353}
+.database-after-loss .database-count {font-size: 21px; font-weight: 600; color: #ffb4b4}
+.removed-record {background: #3b2020; color: #ffb4b4}
+.removed-record td {text-decoration: line-through; text-decoration-thickness: 1px; color: #ffb4b4}
+.removed-record td:last-child {text-decoration: none; font-weight: 600}
+.shop-frame .shop-scroll {background: #fff; color: #222; color-scheme: light}
+.shop-frame .shop-brand {border-color: #e5e5e5; align-items: center}
+.shop-frame .shop-brand strong {font: 750 26px "Segoe UI", sans-serif; color: #202020}
+.shop-frame .shop-brand strong > span {color: #bb7048; font-size: inherit}
+.shop-navigation {display: flex; align-items: center; gap: 22px; font-size: 12px; color: #555}
+.shop-navigation > span:first-child {color: #222; border-bottom: 2px solid #bb7048; padding: 8px 0}
+.shop-basket {display: flex; align-items: center; gap: 6px}
+.shop-avatar {display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #eee; overflow: hidden}
+.shop-avatar svg {width: 24px; height: 24px; fill: #999}
+.shop-frame .shop-order {border-color: #e8e8e8}
+.shop-frame .shop-order small,.shop-frame .shop-order > span {color: #666}
+.shop-frame .demo-controls input {background: #f7f7f7; color: #222; border: 1px solid #d8d8d8; border-radius: 7px; font: 14px "Segoe UI", sans-serif; padding: 14px 16px}
+@media(max-width: 700px) {.shop-navigation {gap: 12px}.shop-basket > span {display: none}}
+.shop-orders {margin-top: 24px}
+.shop-order {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line)}
+.shop-order > div {flex: 1; min-width: 180px}
+.shop-order small {display: block; margin-top: 4px; color: var(--muted); font-size: 12px}
+.shop-order > span {font-size: 13px; color: var(--muted)}
+.simulation-toolbar {margin: 22px 0 12px}
+.shop-frame {border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #191919}
+.shop-browser {display: flex; justify-content: space-between; gap: 12px; padding: 12px 18px; background: #292929; color: var(--muted); font: 11px Consolas, monospace; border-bottom: 1px solid var(--line)}
+.shop-browser > span:first-child {color: var(--accent); letter-spacing: 3px}
+.shop-scroll {height: 390px; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-gutter: stable; padding: clamp(16px, 3vw, 32px)}
+.shop-brand {display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--line)}
+.shop-brand strong {font-size: 22px; letter-spacing: -.5px}
+.shop-brand span,.shop-note {color: var(--muted); font-size: 12px}
+.shop-scroll > h3 {margin-bottom: 6px}
+.shop-scroll > p {color: var(--muted)}
+.shop-note {display: block; margin-bottom: 24px}
+.flow-source {white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; color: var(--muted); margin: 5px 0 14px}
+.layout {min-height: 100vh !important}
+.stages {grid-template-columns: repeat(3, minmax(0, 1fr)) !important}
 :root {
   font-family: "Segoe UI", Arial, sans-serif;
   color: #e0e0e0;
@@ -99,6 +158,9 @@ p {font-size: 14px; line-height: 1.75; margin: 0 0 17px}
 .action-row {display: flex; max-width: none; justify-content: space-between; align-items: flex-start; gap: 28px; border-top: 1px solid var(--line); padding-top: 22px}
 .action-row > div {max-width: 690px}
 .action-row > button {flex-shrink: 0}
+.analysis-action {justify-content: flex-end; border-top: 0; padding-top: 0}
+.analysis-action > button {background: var(--paper); color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 9px 16px; font-family: inherit; font-weight: 600; font-size: 14px}
+.analysis-action > button:hover:enabled {background: #292929}
 .code-grid {display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 24px}
 .findings > p, .findings > article, .findings > button {margin: 22px}
 .findings article {border-top: 1px solid var(--line); padding-top: 22px}

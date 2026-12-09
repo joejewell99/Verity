@@ -11,7 +11,7 @@ public class SarifParser {
     public SarifParser(ObjectMapper mapper) { this.mapper = mapper; }
     public record Location(String file, int startLine, int endLine, int startColumn, int endColumn, String message) {}
     public record Finding(String id, String ruleId, String title, String description, String severity,
-        String file, int startLine, int endLine, int startColumn, int endColumn, List<Location> dataFlowSteps) {}
+        String file, int startLine, int endLine, int startColumn, int endColumn, List<Location> dataFlowSteps, String explanation) {}
     private Location location(JsonNode node) {
         JsonNode physical = node.path("physicalLocation"), region = physical.path("region");
         int start = region.path("startLine").asInt(1);
@@ -34,7 +34,8 @@ public class SarifParser {
                 findings.add(new Finding("finding-" + findings.size(), id,
                     rule.path("shortDescription").path("text").asText(id), result.path("message").path("text").asText(""),
                     result.path("level").asText(rule.path("defaultConfiguration").path("level").asText("warning")),
-                    primary.file(), primary.startLine(), primary.endLine(), primary.startColumn(), primary.endColumn(), steps));
+                    primary.file(), primary.startLine(), primary.endLine(), primary.startColumn(), primary.endColumn(), steps,
+                    rule.path("fullDescription").path("text").asText("")));
             }
         }
         return findings;
