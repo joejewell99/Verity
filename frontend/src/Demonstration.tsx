@@ -18,7 +18,7 @@ function DatabaseComparison({result}:{result:Result}) {
   return <div aria-live="polite">
     <div className="database-comparison">
       <section className={'database-snapshot ' + (removed.length ? 'database-after-loss' : '')}>
-        <h3>{changed ? 'Database after SQL injection attack' : 'Current database'}</h3>
+        <h3>Database after SQL injection attack</h3>
         <p className="database-count">{result.after.length} purchases in the transaction history</p>
         {result.after.length > 0 && <Purchases rows={result.after}/>}
         {removed.length > 0 && <Purchases rows={removed} deleted/>}
@@ -31,7 +31,7 @@ export default function Demonstration({example}:{example:Example}) {
   const [result,setResult]=useState<Result>(), [busy,setBusy]=useState('state'), [error,setError]=useState('');
   const input = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState('');
-  const [siteMessage, setSiteMessage] = useState('');
+
   const [search, setSearch] = useState('');
   const customerPurchases = result?.after ?? [];
   const visiblePurchases = customerPurchases.filter(row => row.product_name.toLowerCase().includes(search.toLowerCase()));
@@ -55,10 +55,10 @@ export default function Demonstration({example}:{example:Example}) {
         if (busy) return;
         if (preview.trim() !== exampleInput) {
           setSearch(preview);
-          setSiteMessage('');
+          
           return;
         }
-        setSiteMessage('');
+        
         setSearch('');
         void run('delete');
       }}>
@@ -66,7 +66,7 @@ export default function Demonstration({example}:{example:Example}) {
         onChange={event => {setPreview(event.target.value); if(!event.target.value) setSearch('');}} placeholder="Search previous purchases"/>
       <button type="submit" disabled={!!busy} aria-label="Search purchases"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button></div>
       </form>
-      {siteMessage && <p role="status">{siteMessage}</p>}
+      
       {result && <div className="shop-orders" aria-live="polite">
         {visiblePurchases.length ? visiblePurchases.map(row =>
           <div className="shop-order" key={row.order_id}><div><strong>{row.product_name}</strong><small>Order ID #{row.order_id} · {row.purchase_date}</small></div><span>{row.purchase_amount}</span><span>{row.order_status}</span></div>
@@ -75,8 +75,8 @@ export default function Demonstration({example}:{example:Example}) {
       </div>
     </div>
     <div className="demo-buttons simulation-toolbar">
-      <button type="button" disabled={!!busy} onClick={() => {setPreview(exampleInput); setSiteMessage(''); input.current?.focus();}}>Drop Database</button>
-      <button type="button" disabled={!!busy} onClick={() => {setPreview(''); setSearch(''); setSiteMessage(''); void run('reset');}}>Reset Database</button>
+      <button type="button" disabled={!!busy} onClick={() => {setPreview(exampleInput);  input.current?.focus();}}>Drop Database</button>
+      <button type="button" disabled={!!busy} onClick={() => {setPreview(''); setSearch('');  void run('reset');}}>Reset Database</button>
     </div>
     {busy && <p role="status">{busy==='state'?'Loading purchases...':busy==='reset'?'Restoring purchases...':'Running demonstration...'}</p>}
     {error && <p role="alert">{error} <button onClick={()=>run('state')}>Reload database</button></p>}

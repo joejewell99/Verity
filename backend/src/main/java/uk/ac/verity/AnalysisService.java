@@ -55,6 +55,8 @@ public class AnalysisService {
             } catch (Exception e) { result.put("cleanupWarning","Temporary analysis database could not be completely removed"); }
         }
         result.put("duration",Duration.between(start,Instant.now()).toMillis());
+        if ("COMPLETED".equals(result.get("status")))
+            evidence.removeRoutineFiles(directory,List.of("create.log","analyze.log"));
         evidence.save("analysis",runId,result); return result;
     }
     private ProcessService.Result command(List<String> args, Path log, int seconds) throws Exception {

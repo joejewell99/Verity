@@ -1,4 +1,3 @@
-"""Fixed consequence operations on the isolated simulation service."""
 import hashlib
 import json
 import sys

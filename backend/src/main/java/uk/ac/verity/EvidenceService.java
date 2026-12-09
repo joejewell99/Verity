@@ -45,4 +45,7 @@ public class EvidenceService {
         if (!Files.isRegularFile(file)) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         return mapper.readTree(file.toFile());
     }
+    public void removeRoutineFiles(Path directory, List<String> names) throws Exception {
+        for (String name : names) Files.deleteIfExists(directory.resolve(name));
+    }
 }

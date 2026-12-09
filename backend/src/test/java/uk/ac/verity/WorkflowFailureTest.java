@@ -13,6 +13,21 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class WorkflowFailureTest {
+    @Test void successfulStateReadDoesNotRetainRunFiles() throws Exception {
+        var examples=TestExamples.create(); var mapper=new ObjectMapper(); var processes=mock(ProcessService.class);
+        String hash=examples.get("vulnerable").sourceHash();
+        var fields=new LinkedHashMap<String,Object>();
+        fields.put("exampleId","vulnerable");
+        fields.putAll(Map.of("sourceHash",hash,
+            "scenarioId",examples.get("vulnerable").scenario().id(),"before",List.of(),"after",List.of(),
+            "deletedCount",0,"outcome","CURRENT_STATE"));
+        String payload=mapper.writeValueAsString(fields);
+        when(processes.run(anyList(),any(),any(),any())).thenReturn(new ProcessService.Result(0,payload));
+        var result=new VerificationService(examples,processes,mapper,evidence(examples,mapper)).simulate("vulnerable","state");
+        assertEquals("COMPLETED",result.get("status"));
+        assertEquals("NOT_RETAINED",result.get("persistenceStatus"));
+        assertFalse(java.nio.file.Files.exists(temporary.resolve("simulation/"+result.get("runId"))));
+    }
     @TempDir Path temporary;
     private EvidenceService evidence(ExampleService examples,ObjectMapper mapper) {
         return new EvidenceService(examples,mapper,false,"","","") {

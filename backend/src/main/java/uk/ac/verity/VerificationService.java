@@ -47,6 +47,16 @@ public class VerificationService {
             try { processes.run(List.of("docker","rm","-f",container),examples.root(),directory.resolve("cleanup.log"),Duration.ofSeconds(10)); }
             catch(Exception ignored) { result.put("cleanupWarning","Could not confirm runner removal; inspect Docker before retrying"); }
         }
-        result.put("duration",Duration.between(start,Instant.now()).toMillis()); evidence.save("simulation",runId,result); return result;
+        result.put("duration",Duration.between(start,Instant.now()).toMillis());
+        if ("COMPLETED".equals(result.get("status")) && !result.containsKey("cleanupWarning")) {
+            evidence.removeRoutineFiles(directory,List.of("runner.log","cleanup.log"));
+            if ("state".equals(action)) {
+                evidence.removeRoutineFiles(directory,List.of("catalog.json",example.filename()));
+                Files.deleteIfExists(directory);
+                result.put("persistenceStatus","NOT_RETAINED");
+                return result;
+            }
+        }
+        evidence.save("simulation",runId,result); return result;
     }
 }

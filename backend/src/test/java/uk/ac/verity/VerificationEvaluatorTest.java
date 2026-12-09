@@ -1,11 +1,9 @@
 package uk.ac.verity;
 
-import com.fasterxml.jackson.databind.*;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class VerificationEvaluatorTest {
-    private final ObjectMapper mapper=new ObjectMapper();
     @Test void retrievalPreservesHashAndFindingAssociations() throws Exception {
         var service=TestExamples.create();
         for(var example:service.list()) {

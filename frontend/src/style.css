@@ -16,9 +16,6 @@
 .shop-frame .shop-search input {padding-right: 54px}
 .shop-search > button {position: absolute; right: 5px; top: 5px; bottom: 5px; display: grid; place-items: center; width: 40px; padding: 0; background: transparent; border: 0; color: #555; border-radius: 4px}
 .shop-search > button:hover:enabled {background: #e7e7e7; color: #222}
-.database-summary {display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; border: 1px solid var(--line); padding: 20px; margin: 20px 0}
-.database-summary strong {font-size: 24px}
-.database-summary.has-loss {border-color: #b65353; background: #3b2020; color: #ffb4b4}
 .database-comparison {display: grid; gap: 24px}
 .database-snapshot {border: 1px solid var(--line); padding: 20px; min-width: 0}
 .database-after-loss {border-color: #b65353}
@@ -54,8 +51,6 @@
 .shop-brand span,.shop-note {color: var(--muted); font-size: 12px}
 .shop-scroll > h3 {margin-bottom: 6px}
 .shop-scroll > p {color: var(--muted)}
-.shop-note {display: block; margin-bottom: 24px}
-.flow-source {white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; color: var(--muted); margin: 5px 0 14px}
 .layout {min-height: 100vh !important}
 .stages {grid-template-columns: repeat(3, minmax(0, 1fr)) !important}
 :root {
@@ -75,21 +70,12 @@
 body {margin: 0}
 button, a, summary {-webkit-tap-highlight-color: transparent}
 button:focus-visible, a:focus-visible, summary:focus-visible {outline: 2px solid var(--accent); outline-offset: 5px}
-header {height: 78px; display: flex; align-items: center; padding: 0 32px; border-bottom: 1px solid var(--line); background: var(--paper); gap: 40px}
-.brand {display: flex; align-items: center; gap: 11px; font-size: 27px; font-weight: 650; letter-spacing: -1.5px; color: var(--ink); text-decoration: none}
-.brand-mark {display: grid; place-items: center; width: 34px; height: 34px; background: var(--ink); color: #232323; font-family: Georgia, serif; font-size: 28px; font-style: italic; padding-bottom: 5px; letter-spacing: -3px}
-.brand-caption {border-left: 1px solid var(--line); padding-left: 18px; margin-left: 12px; color: var(--muted); font-size: 12px; font-weight: 400; letter-spacing: 0}
-.header-context {color: var(--muted); font: 11px Consolas, monospace; margin-left: auto}
-.header-context span {margin: 0 12px; color: #8c8c8c}
-.local-label {display: flex; align-items: center; gap: 8px; font-size: 11px; color: #b5b5b5; border-left: 1px solid var(--line); padding-left: 28px}
-.local-label i {width: 6px; height: 6px; background: #9c9c9c; border-radius: 50%}
 .layout {display: grid; grid-template-columns: 246px minmax(0, 1fr); min-height: calc(100vh - 78px)}
 aside {padding: 30px 22px 20px; border-right: 1px solid var(--line); background: #181818; display: flex; flex-direction: column; align-items: stretch}
 .rail-heading {display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px}
 .eyebrow, .rail-index, .rail-section-label, .investigation-number {font: 10px Consolas, monospace; letter-spacing: 1.4px; color: var(--muted)}
 .rail-index {border: 1px solid #434343; padding: 3px 6px; letter-spacing: 0}
 aside h2 {font-size: 19px; font-weight: 600; letter-spacing: -.5px; margin: 0 0 8px}
-.rail-description {font-size: 13px; line-height: 1.7; color: var(--muted); margin-bottom: 38px}
 .rail-section-label {font-size: 9px; margin-bottom: 12px}
 .example-list {display: grid; gap: 6px}
 button {cursor: pointer; border: 1px solid var(--ink); border-radius: 3px; background: var(--ink); color: #222222; padding: 12px 17px; font: 500 13px "Segoe UI", sans-serif; line-height: 1.4; transition: background .15s, border-color .15s}
@@ -101,15 +87,7 @@ button:disabled {opacity: .5; cursor: default}
 .example-letter {display: grid; place-items: center; flex-shrink: 0; width: 27px; height: 31px; border: 1px solid #444444; color: #b2b2b2; font: 13px Georgia, serif; background: #242424}
 .example.selected .example-letter {background: #2f2f2f; color: #e2b08e; border-color: #6c503b}
 .example small {display: block; font-size: 10px; color: var(--muted); margin-top: 4px; font-weight: 400}
-.selection-mark {margin-left: auto; font-size: 15px; opacity: 0}
 .selected .selection-mark {opacity: 1; color: var(--accent)}
-.rail-note {margin-top: 55px; padding-top: 22px; border-top: 1px solid #383838}
-.rail-note p {font-family: Georgia, serif; font-size: 16px; line-height: 1.8; margin: 12px 0 0; color: #b8b8b8}
-.service-details {margin: 32px 0}
-.service-details summary {font-size: 11px; font-weight: 400}
-.service-details p {font-size: 12px; margin-top: 15px}
-.rail-footer {margin-top: auto; padding-top: 60px; font: 9px Consolas, monospace; letter-spacing: .6px; color: #a1a1a1}
-.rail-footer span {display: block; font: 10px "Segoe UI", sans-serif; letter-spacing: 0; margin-top: 7px}
 main {padding: 28px 42px 30px; min-width: 0; max-width: 1800px; width: 100%}
 .workspace-breadcrumb {font: 11px Consolas, monospace; color: var(--muted); margin-bottom: 25px}
 .workspace-breadcrumb span {margin: 0 10px; color: #929292}
@@ -140,13 +118,9 @@ p {font-size: 14px; line-height: 1.75; margin: 0 0 17px}
 .task-brief {border-top: 2px solid var(--ink); padding-top: 22px}
 .task-brief h3 {font: 400 27px/1.3 Georgia, serif; letter-spacing: -.6px; margin: 17px 0 20px}
 .task-brief > p {font-size: 13px; color: #bbbbbb}
-.task-rule {display: flex; align-items: flex-start; gap: 12px; padding: 14px 0 18px; border-bottom: 1px solid var(--line)}
-.task-rule > span {color: var(--accent); font-size: 24px; line-height: 1}
-.task-rule p {font-size: 13px; margin: 0; color: var(--ink)}
 .reading-prompt {margin: 25px 0}
 .reading-prompt p {font-size: 13px; color: #b4b4b4; margin-top: 8px}
 .task-brief > button {width: 100%; display: flex; align-items: center; justify-content: space-between; text-align: left; gap: 8px; padding: 13px}
-.brief-footnote {display: block; margin-top: 10px; font-size: 10px; color: var(--muted)}
 .editor-column {min-width: 0}
 .panel {background: var(--paper); border: 1px solid #3c3c3c; border-radius: 4px; overflow: hidden}
 .panel-title {display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 17px; min-height: 45px; border-bottom: 1px solid #3a3a3a; background: #272727; font-size: 11px}
@@ -166,31 +140,18 @@ p {font-size: 14px; line-height: 1.75; margin: 0 0 17px}
 .findings article {border-top: 1px solid var(--line); padding-top: 22px}
 .link {border: 0; padding: 5px 0; background: transparent; color: #deb08d; font-size: 12px; text-align: left; text-decoration: underline; text-underline-offset: 3px}
 .link:hover {background: transparent; color: #f4cfb4}
-.result-grid {display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 24px 0}
-.result-grid > div {min-width: 0}
-.result-grid > div > h3 {font-size: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line)}
-.comparison .panel-title {flex-wrap: wrap}
-.comparison .source {margin-bottom: 18px}
 .evidence {padding: 26px}
-.outcome {border-left: 3px solid #9d9d9d; padding: 3px 0 3px 20px; margin-bottom: 28px}
-.outcome h3 {font: 400 27px/1.3 Georgia, serif; margin: 9px 0 12px}
-.danger {border-color: #dd9c7f}
 .error {color: #efbca2; background: #2a2a2a; border: 1px solid #795844; padding: 16px; margin-bottom: 22px; overflow-wrap: anywhere}
 .table-scroll {overflow: auto}
 table {border-collapse: collapse; width: 100%; font-size: 12px}
 th, td {padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top}
 th {color: #b1b1b1; background: #282828; font: 10px Consolas, monospace}
-.unexpected {background: #2c2c2c; color: #edba9a}
-.row-note {display: block; font-size: 10px; min-width: 120px; font-weight: 500; margin-top: 5px}
 .empty {border: 1px solid var(--line); padding: 24px; color: var(--muted); background: #252525; font-size: 13px}
 details {margin: 24px 0}
 summary {cursor: pointer; color: #bcbcbc; font-size: 12px; font-weight: 500}
 details[open] > summary {margin-bottom: 16px}
 details p, details ol {font-size: 13px}
 code {color: #dfb18f; overflow-wrap: anywhere; font-size: 12px}
-.provenance {border-top: 1px solid var(--line); padding-top: 17px; margin: 26px 0 0}
-.provenance summary {font-size: 11px; color: var(--muted)}
-.provenance p {overflow-wrap: anywhere}
 .finding-line {background: #d49a7626}
 .finding-glyph {background: #d49a76; border-radius: 50%; transform: scale(.4)}
 @media(min-width: 1700px) {main {padding-left: 60px; padding-right: 60px}.explore-workbench {grid-template-columns: 280px minmax(0, 1fr); gap: 42px}}

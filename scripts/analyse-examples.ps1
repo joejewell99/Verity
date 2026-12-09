@@ -11,7 +11,6 @@ New-Item -ItemType Directory -Path $evidence -Force | Out-Null
 
 function Invoke-CodeQL([string[]]$Arguments, [string]$Log) {
     ('codeql ' + ($Arguments -join ' ')) | Add-Content "$evidence/commands.txt"
-    # Windows PowerShell treats native stderr progress as errors under Stop.
     $previousPreference = $ErrorActionPreference
     try {
         $ErrorActionPreference = 'Continue'

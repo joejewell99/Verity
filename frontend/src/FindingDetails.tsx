@@ -1,9 +1,9 @@
-import type {Example, Finding} from './types';
+import type {Finding} from './types';
 
 const plainText = (text: string) => text.replace(/\[([^\]]+)\]\(\d+\)/g, '$1');
 
 export default function FindingDetails({finding, navigate}: {
-  finding: Finding; example: Example; navigate: (line: number) => void;
+  finding: Finding; navigate: (line: number) => void;
 }) {
   return <article>
     <h3>{finding.ruleId === 'py/sql-injection' ? 'User input reaches a SQL query' : finding.title}</h3>

@@ -9,7 +9,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
-/** Reviewed configuration, never supplied by API clients. */
 @Component
 public class Catalog {
     public record Definition(String id, String name, String description, String language, String filename,
